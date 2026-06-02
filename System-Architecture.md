@@ -1,0 +1,149 @@
+### Architecture Design Diagram
+
+```mermaid
+graph TD
+
+    %% Client Tier
+    subgraph Client_Tier["Client Presentation Layer"]
+        A[Labour Workers] -->|Interact via UI| B[Telegram App]
+        C[Managers / Supervisors] -->|Web Application| D[Manager Web Dashboard]
+        E[HR Administrators] -->|Web Application| F[HR Admin Web Portal]
+    end
+
+    %% Edge Tier
+    subgraph Edge_Tier["API Gateway & Ingress Layer"]
+        B -->|Webhooks via HTTPS/SSL| G[API Gateway / Reverse Proxy]
+        D -->|RESTful API / JSON| G
+        F -->|RESTful API / JSON| G
+    end
+
+    %% Application Tier
+    subgraph Application_Tier["Application & Compute Layer"]
+        G -->|Route Traffic| H{Load Balancer}
+
+        H -->|Field Actions| I[Telegram Bot Worker Service]
+        H -->|Admin Management Actions| J[Core HR REST API Engine]
+
+        I -->|Publish Event| K((Redis Event Queue))
+        J -->|Subscribe / Broadcast| K
+        K -->|Push Notification Event| I
+    end
+
+    %% Data Tier
+    subgraph Data_Tier["Data Storage Layer"]
+        I -->|Read / Write Session State| L[(Redis Cache / Session Store)]
+        J -->|Relational Queries & Reporting| M[(MySQL Production Database)]
+        I -->|Log Check-ins & Inventory Data| M
+    end
+
+    %% External Services
+    subgraph External_Services["Third-Party Integrations"]
+        I <-->|Telegram Bot API| N[Official Telegram Servers]
+    end
+```
+
+## Database Schema
+
+```mermaid
+erDiagram
+
+    DEPARTMENTS ||--o{ EMPLOYEES : contains
+    ROLES ||--o{ EMPLOYEES : assigns
+
+    EMPLOYEES ||--|| TELEGRAM_SESSIONS : owns
+    EMPLOYEES ||--o{ ATTENDANCE_LOGS : records
+    EMPLOYEES ||--o{ LEAVE_REQUESTS : submits
+    EMPLOYEES ||--o{ PAYROLL_RECORDS : receives
+    EMPLOYEES ||--o{ MATERIAL_LOGS : logs
+
+    EMPLOYEES ||--o{ LEAVE_REQUESTS : approves
+    EMPLOYEES ||--o{ PAYROLL_RECORDS : processes
+
+    PAYROLL_RECORDS ||--o{ PAYROLL_DEDUCTIONS : contains
+
+    DEPARTMENTS {
+        INT id PK
+        VARCHAR name
+        TEXT description
+        DATETIME created_at
+    }
+
+    ROLES {
+        INT id PK
+        VARCHAR title
+        ENUM permissions
+        DATETIME created_at
+    }
+
+    EMPLOYEES {
+        INT id PK
+        INT department_id FK
+        INT role_id FK
+        VARCHAR first_name
+        VARCHAR last_name
+        VARCHAR phone_number
+        VARCHAR email
+        DECIMAL base_salary
+        ENUM status
+        DATETIME hired_at
+    }
+
+    TELEGRAM_SESSIONS {
+        BIGINT telegram_chat_id PK
+        INT employee_id FK
+        VARCHAR current_state
+        VARCHAR registration_token
+        DATETIME updated_at
+    }
+
+    ATTENDANCE_LOGS {
+        BIGINT id PK
+        INT employee_id FK
+        DATE work_date
+        DATETIME check_in
+        DATETIME check_out
+        VARCHAR location_gps
+        ENUM status
+    }
+
+    LEAVE_REQUESTS {
+        BIGINT id PK
+        INT employee_id FK
+        INT approved_by_manager_id FK
+        DATE start_date
+        DATE end_date
+        ENUM leave_type
+        ENUM status
+        DATETIME requested_at
+    }
+
+    PAYROLL_RECORDS {
+        BIGINT id PK
+        INT employee_id FK
+        INT processed_by_hr_id FK
+        VARCHAR pay_period_month
+        INT total_days_worked
+        DECIMAL gross_pay
+        DECIMAL total_deductions
+        DECIMAL net_pay
+        ENUM status
+    }
+
+    PAYROLL_DEDUCTIONS {
+        BIGINT id PK
+        BIGINT payroll_record_id FK
+        ENUM type
+        DECIMAL amount
+        VARCHAR description
+    }
+
+    MATERIAL_LOGS {
+        BIGINT id PK
+        INT employee_id FK
+        VARCHAR material_name
+        DECIMAL quantity_adjusted
+        ENUM unit
+        ENUM transaction_type
+        DATETIME logged_at
+    }
+```
