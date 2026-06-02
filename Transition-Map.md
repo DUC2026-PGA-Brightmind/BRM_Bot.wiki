@@ -1,4 +1,4 @@
-Worker Registration State Diagram
+### Worker Registration State Diagram
 
 ```mermaid
 stateDiagram-v2
