@@ -147,3 +147,26 @@ erDiagram
         DATETIME logged_at
     }
 ```
+
+# Project Structure
+```text
+src/
+├── config/
+│   └── database.py
+│       # MySQL Connection Pool Management
+│
+├── controllers/
+│   └── bot_router.py
+│       # Telegram Update Router & Message Dispatcher
+│
+├── services/
+│   ├── payroll_service.py
+│   │   # Payroll Calculation Business Logic
+│   │
+│   └── external_service.py
+│       # Async Integration Gateway (Bakong API)
+│
+└── models/
+    └── schema.sql
+        # MySQL Database Schema
+```
