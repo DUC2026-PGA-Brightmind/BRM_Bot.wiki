@@ -181,3 +181,10 @@ To achieve a strict **Separation of Concerns (SoC)** and prevent fat controllers
 The system splits responsibilities clearly between the interface layer and the domain service layer:
 * **The Route Interface Handler (`src/controllers/botRouter.js`):** Functions strictly as a messaging intermediary. It captures the Telegram `ctx` (context), extracts payload strings, invokes the decoupled services, and formats the final markdown outputs to send text message receipts back to the user.
 * **The Domain Service Helper (`src/services/payrollService.js`):** A platform-agnostic service layer containing pure corporate business rules, math aggregations, and data processing. It has no awareness of Telegram mechanics, allowing it to be reused for future web apps or REST APIs.
+
+### Integration Verification (Asynchronous External Gateway)
+
+To reflect real-world ecosystem dependencies without adding unnecessary financial overhead to the development phase, the platform implements decoupled asynchronous communication hooks inside `src/services/externalService.js`:
+
+1. **Bakong Core Integration Simulator:** Uses JavaScript Promise abstractions and `setTimeout` delays to simulate secure ledger handshakes, network latency, and payload transaction ID mapping for worker salary distribution records.
+2. **Geofencing / Reverse-Geocoding Check:** Asynchronously routes location string variables during Telegram check-ins to handle verification before updating the main relational database logs.
