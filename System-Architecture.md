@@ -170,21 +170,43 @@ src/
     └── schema.sql
         # MySQL Database Schema
 ```
-## Architectural Refactoring: (Isolated Services Pattern)
+## 8. Architectural Refactoring: (Isolated Services & Command Logical Pattern)
 
-To achieve a strict **Separation of Concerns (SoC)** and prevent fat controllers, the repository codebase has been refactored. All heavy computational logic and direct database queries have been completely decoupled from the Telegram command routing handler files.
+To achieve a strict **Separation of Concerns (SoC)** and prevent fat monolithic entry points, the repository codebase has been fully refactored into a layered architecture using Python. All heavy computational logic, multi-table database queries, and third-party API configurations are completely decoupled from the main interface runtime.
 
+### 8.1 Architectural Layout Blueprint
 
+The system divides operational workflows into three distinct architectural layers to maximize modifiability and prevent system deadlocks:
 
-###Architectural Layout Blueprint
+* **The Command Logical Layer (`src/handlers/bot_handler.py`):** Acts as the clean interface intermediary. It handles user command input mapping, parses raw payload arguments, enforces data-type parsing validation, catches early runtime execution errors, and transforms calculated raw logic data into presentation-grade Markdown text formatting for the user interface.
+* **The Domain Service Layer (`src/services/payroll_service.py`):** A platform-agnostic service layer containing core corporate business rules, math aggregations, and secure relational query transactions. It operates independently of the Telegram API platform, making it fully reusable for future web administration dashboards or REST frameworks.
+* **The Integration Gateway Layer (`src/services/external_service.py`):** Manages all asynchronous input/output (Async I/O) handshake pipelines with external third-party microservices and features isolated crash-protection fallback networks.
 
-The system splits responsibilities clearly between the interface layer and the domain service layer:
-* **The Route Interface Handler (`src/controllers/botRouter.js`):** Functions strictly as a messaging intermediary. It captures the Telegram `ctx` (context), extracts payload strings, invokes the decoupled services, and formats the final markdown outputs to send text message receipts back to the user.
-* **The Domain Service Helper (`src/services/payrollService.js`):** A platform-agnostic service layer containing pure corporate business rules, math aggregations, and data processing. It has no awareness of Telegram mechanics, allowing it to be reused for future web apps or REST APIs.
+---
 
-### Integration Verification (Asynchronous External Gateway)
+### Layered System Processing Flow
 
-To reflect real-world ecosystem dependencies without adding unnecessary financial overhead to the development phase, the platform implements decoupled asynchronous communication hooks inside `src/services/externalService.js`:
+The table below demonstrates the strict data-flow traceability and layer isolation enforced across the platform:
 
-1. **Bakong Core Integration Simulator:** Uses JavaScript Promise abstractions and `setTimeout` delays to simulate secure ledger handshakes, network latency, and payload transaction ID mapping for worker salary distribution records.
-2. **Geofencing / Reverse-Geocoding Check:** Asynchronously routes location string variables during Telegram check-ins to handle verification before updating the main relational database logs.
+| Step | Processing Component | Layer Responsibility | Architectural Boundary Verification |
+| :--- | :--- | :--- | :--- |
+| **1. Ingress** | `src/main.py` | Master Process Router | Listens to specific text commands (`/payroll`, `/materials`) and routes contexts directly into safe interface handlers. |
+| **2. Parse & Check** | `src/handlers/bot_handler.py` | Command Logical Layer | Extracts parameter arguments, validates text strings into target data types (e.g., Integer mapping), and flags immediate input syntax validation errors. |
+| **3. Core Logic** | `src/services/payroll_service.py` | Domain Service Layer | Interacts directly with database connection pools, computes itemized math aggregations, and fires manual database transaction rollbacks upon structural entity failure. |
+| **4. Integration** | `src/services/external_service.py` | Integration Gateway Layer | Executes non-blocking asynchronous calls out to external networks with active try-catch wrappers to isolate connection drop failures. |
+| **5. Egress View** | `src/handlers/bot_handler.py` | Command Logical Layer | Receives safe domain result states, formats aesthetic Markdown UI views, and dispatches the visual payload to the active worker. |
+
+---
+
+### Runtime Integrity & Exception Verification
+
+To pass the Week 7 and Week 9 Milestone audits, the **Command Logical Layer** and **Integration Gateway Layer** implement specialized protection blocks to prevent central master server crashes:
+
+#### 1. Command Parameter Validation & Structural Rollbacks
+Inside the Command Logical Layer, any empty parameter call or string type violation (e.g., passing alphanumeric text like `/payroll abc` instead of a proper integer employee ID) is trapped instantly using explicit try-except code frames. This intercepts structural engine data-type errors and halts execution gracefully before faulty data values reach the primary relational query blocks, ensuring consistent **Runtime Integrity**.
+
+#### 2. Live Third-Party Mockup & Async Exception Fallback Mode
+To simulate external financial integrations without introducing unnecessary runtime dependencies or overhead, the platform utilizes asynchronous I/O loops via Python's `asyncio` framework:
+* **National Bank of Cambodia - Bakong System Simulator:** Simulates secure distributed ledger settlement hooks, latency, and request-response transaction ID receipts.
+* **Live Exchange Rate / Mapping Drops:** Connects out to active endpoints to pull real-time conversion rates or tracking parameters. 
+* **Graceful Degradation Guard:** If an external connection drops or times out (such as during an intentional instructor network drop simulation), the integration service traps the network exception gracefully, drops into **Fallback Mode**, and feeds the system a localized, predetermined baseline dataset (e.g., caching a safe rate of `1 USD = 4100 KHR`). The bot remains fully interactive, reports the incident transparently to the user, and **guarantees the core master server process never experiences a critical crash.**
