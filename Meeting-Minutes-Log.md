@@ -1,6 +1,6 @@
 # Meeting Minutes Log
 
-### Week 10: [13/June/2026] - Interactive UI Migration & State Concurrency Defenses
+## Week 10: [13/June/2026] - Interactive UI Migration & State Concurrency Defenses
 
 **Attending:** HOEUNG CHONGYEAN, LENG SOVATHANAK, LORK CHHANON, CHAN NITEH, HAM PITOU
 ### Status
