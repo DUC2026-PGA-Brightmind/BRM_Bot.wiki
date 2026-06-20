@@ -1,4 +1,4 @@
-# User Guide – HR-List (Sertciaval) Telegram Bot
+# HR-List (Sertciaval) Telegram Bot User Guide
 
 ## Overview
 
@@ -13,52 +13,47 @@ The bot operates as a visual state machine. Users move through multi-layered men
 ## 1.1 Material Catalog Directory (`/materials`)
 
 ### Step 1
-Issue the `/materials` command to instantly retrieve active resource records directly from the relational database.
+Issue the `/materials` command to instantly pull active resource rows directly from the relational database schema.
 
 ### Step 2
-The bot renders a dynamic grid layout displaying material names together with their measurement units.
+The bot renders a dynamic grid layout listing material names along with their units.
 
 **Example:**
 
-```text
-📦 Cement PC40 (Bags)
-📦 Deformed Bar 12mm (Tons)
-📦 Ready-Mix Concrete (m³)
-```
+- 📦 Cement PC40 (Bags)
+- 📦 Deformed Bar 12mm (Tons)
+- 📦 Ready-Mix Concrete (m³)
 
 ### Step 3
-Selecting a material button immediately extracts its internal identifier metadata and transitions the interface into detailed logistical options without exposing raw text arguments.
+Selecting a material button instantly extracts its internal ID metadata token without revealing raw text arguments, transitioning the view into granular logistical options.
 
 ---
 
 ## 1.2 Automated Payroll Processing (`/payroll`)
 
 ### Step 1
-Executing the command automatically loads the authenticated worker session and associated payroll constraints.
+Triggering the command automatically extracts the worker's integrated user session constraints.
 
 ### Step 2
-The system displays a structured payroll summary showing:
+The dashboard renders an aesthetic breakdown statement calculating:
 
-- Base Salary
-- Custom Deduction Items
-- Net Salary
-- Exchange Rate Information
+- Base salaries
+- Custom deduction lines
+- Net salary values
 
 ### Step 3
-Users interact through localized action buttons such as:
+The user clicks localized functional buttons such as:
 
-- **🧾 Approve**
-- **❌ Dispute**
-- **Verify Funds**
-- **Export Receipt**
+- **[Verify Funds]**
+- **[Export Receipt]**
 
-Each selection triggers real-time workflow processing and state updates within the platform.
+These actions process real-time state mutations directly within the system.
 
 ---
 
 # 2. Conversational UI Layout Diagrams
 
-The following wireframe illustrates the primary interaction flows and navigation structure utilized throughout the platform.
+The structural wireframe below maps the sequential button interfaces and exact interaction loops utilized across the platform.
 
 ```text
 ======================================================
@@ -68,88 +63,156 @@ The following wireframe illustrates the primary interaction flows and navigation
 📋 Sertciaval HR-List Bot Matrix
 Select an administrative option below to begin.
 
-[ 📦 View Material Catalog ]
-[ 📊 Check Monthly Payroll ]
+[ 📦 View Material Catalog ]   [ 📊 Check Monthly Payroll ]
 
 ======================================================
                        │
                        ▼ (User Clicks Button)
 ======================================================
 
-[2.A] MATERIAL DIRECTORY GRID
-
-📋 Live Material Catalog
-Select a tracked inventory item:
-
-[ 📦 Cement PC40 (Bags) ]
-[ 📦 Deformed Bar 12mm (Tons) ]
-[ 📦 Ready-Mix Concrete (m³) ]
-
-[ ↩️ Return to Main Menu ]
+[2.A] MATERIAL DIRECTORY GRID     [2.B] PAYROLL SUMMARY PROFILE
 
 ======================================================
 
-[2.B] PAYROLL SUMMARY PROFILE
+📋 Live Material Catalog          📊 Payroll Statement: 2026-06
+Select a tracked inventory item:  ID: 001 | Status: Released
 
-📊 Payroll Statement: 2026-06
+[ 📦 Cement PC40 (Bags) ]         Gross Pay:         $400.00 USD
+[ 📦 Deformed Bar 12mm (Tons) ]   Total Deductions:  $50.00 USD
+[ 📦 Ready-Mix Concrete (m³) ]    ------------------------------
+                                  Net Salary:        $350.00 USD
 
-ID: 001
-Status: Released
+[ ↩️ Return to Main Menu ]        Exchange Rate:     4100 KHR
 
-Gross Pay:          $400.00 USD
-Total Deductions:    $50.00 USD
---------------------------------
-Net Salary:         $350.00 USD
-
-Exchange Rate:      4100 KHR
-
-[ 🧾 Approve ]   [ ❌ Dispute ]
+                                  [ 🧾 Approve ] [ ❌ Dispute ]
 
 ======================================================
 ```
 
 ---
 
-# 3. Interface Design Principles
+# 3. Behind-The-Scenes: Callback Data Payload Tokenization
 
-The HR-List (Sertciaval) Telegram Bot follows several operational design principles.
+Every inline button securely caches an invisible, colon-separated metadata string payload.
 
-### Interactive Navigation
-All critical workflows are executed through inline keyboard interactions.
+When clicked, the backend:
 
-### Zero-Typing Operations
-Users are not required to manually enter inventory identifiers, payroll references, quantities, or approval commands.
+1. Captures the callback token.
+2. Splits the structural parameters.
+3. Evaluates business-processing logic.
+4. Executes state validation and locking checks.
+5. Instantly dismisses the Telegram client loading spinner to maintain smooth operation.
 
-### Context Preservation
-Navigation maintains workflow state across menu transitions to reduce user confusion and improve operational efficiency.
+## Callback Structure
 
-### Data Integrity
-Structured button interactions eliminate formatting mistakes, invalid parameters, and unauthorized input modifications.
+```text
+action:reference_id
+```
 
-### Fast Transaction Processing
-Actions are executed through callback-driven workflows, enabling immediate system responses and streamlined administrative operations.
+### Example
+
+```text
+Button Layout Interface              Tokenized Backend Payload Passed
+
+┌───────────────────────────┐        ┌──────────────────────────────┐
+│  [ 🧾 Approve Payroll ]   │ ────>  │   "approve_payroll:001"      │
+└───────────────────────────┘        └──────────────────────────────┘
+                                                    │
+                                                    ▼ (String Unpacking)
+
+                                     Action:       "approve_payroll"
+                                     Reference ID: "001"
+```
+
+## Processing Flow
+
+```text
+User Clicks Button
+        │
+        ▼
+Callback Query Received
+        │
+        ▼
+Split Payload by ":"
+        │
+        ├── Action = approve_payroll
+        └── ID = 001
+        │
+        ▼
+Validate Record State
+        │
+        ▼
+Apply Processing Lock
+        │
+        ▼
+Execute Business Logic
+        │
+        ▼
+Acknowledge Callback
+        │
+        ▼
+Update UI Response
+```
 
 ---
 
-# 4. Supported Operational Modules
+# 4. State Concurrency Protection
 
-| Module | Purpose |
-|----------|----------|
-| Material Catalog | Browse and inspect tracked inventory resources |
-| Payroll Processing | Review salary statements and payment information |
-| Approval Workflow | Confirm payroll releases and financial actions |
-| Dispute Handling | Submit payroll review requests |
-| Navigation Controls | Move between interface states using contextual menus |
+To prevent duplicate execution caused by rapid repeated button presses, the platform implements defensive state-control mechanisms.
+
+## Protection Methods
+
+### Record Status Flagging
+
+```text
+PENDING → PROCESSING → PROCESSED
+```
+
+Duplicate requests targeting records already marked as **PROCESSED** are automatically discarded.
+
+### In-Memory Execution Locks
+
+Temporary runtime locks are applied to active transactions.
+
+**Example:**
+
+```text
+Lock Key:
+approve_payroll:001
+```
+
+Any identical request received while the lock is active is ignored.
 
 ---
 
-# 5. User Interaction Summary
+# 5. Loading Spinner Lifecycle Management
 
-1. Open the Telegram bot.
-2. Select an available administrative module.
-3. Navigate using inline keyboard buttons.
-4. Review system-generated information.
-5. Execute actions through contextual controls.
-6. Receive immediate confirmation and updated interface states.
+Telegram displays a loading spinner whenever a user presses an inline button.
 
-The platform is designed to provide a streamlined, error-resistant, and fully interactive administrative experience without requiring manual text-based commands during routine operations.
+To ensure a responsive experience, every callback handler must issue an acknowledgment.
+
+### Example
+
+```python
+await query.answer()
+```
+
+This action:
+
+- Stops the Telegram loading animation.
+- Confirms receipt of the interaction.
+- Prevents indefinite waiting states.
+- Improves perceived application responsiveness.
+
+---
+
+# Summary
+
+The HR-List (Sertciaval) Telegram Bot is designed around a fully interactive inline keyboard architecture that:
+
+- Eliminates manual data entry.
+- Uses structured callback payloads.
+- Supports multi-step workflow navigation.
+- Protects against race conditions and duplicate execution.
+- Maintains responsive UI behavior through callback acknowledgments.
+- Provides a scalable framework for payroll and inventory management operations.
