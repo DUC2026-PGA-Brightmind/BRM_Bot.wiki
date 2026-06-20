@@ -1,25 +1,25 @@
 # Meeting Minutes Log
-# Week 10: [13/June/2026] - Interactive UI Migration & State Concurrency Defenses
+## Week 10: [13/June/2026] - Interactive UI Migration & State Concurrency Defenses
 
 **Attending:** HOEUNG CHONGYEAN, LENG SOVATHANAK, LORK CHHANON, CHAN NITEH, HAM PITOU
-## Status
+### Status
 **Sprint 5 Planning & Milestone 10 Verification Preparation**
 
-## Decisions Made
+### Decisions Made
 
-### 1. Elimination of Typed Arguments
+   1. Elimination of Typed Arguments
 Resolved to deprecate manual user text input for key business paths (such as selecting quantities, reviewing specific inventory arrays, or finalizing transaction checkouts). The bot must process these entirely through localized structural context menus and fluid custom inline layouts.
 
-### 2. Callback String Unpacking Pattern Adopted
+   2. Callback String Unpacking Pattern Adopted
 Enforced a unified, colon-delimited token pattern (`action:reference_id`) for all custom inline button payloads to be systematically intercepted and split cleanly by an explicit callback query framework.
 
-### 3. Concurrency Control Implementation
+   3. Concurrency Control Implementation
 Finalized a state-locking policy to neutralize double-click vulnerabilities. The system will explicitly flag target records as **PROCESSED** or utilize an in-memory execution lock to discard matching rapid-fire redundant requests.
 
-### 4. Graceful Spinner Dismissal
+   4. Graceful Spinner Dismissal
 Mandated that every background callback handler route must actively issue an explicit UI acknowledgment to prevent the Telegram client's loading spinner from hanging indefinitely on user screens.
 
-## Action Items
+### Action Items
 
 | Assignee | Task |
 |-----------|------|
